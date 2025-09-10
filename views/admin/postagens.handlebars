@@ -1,0 +1,21 @@
+<h2>Lista de posts</h2>
+
+<hr>
+
+<a href="/admin/postagens/add"><button class="btn btn-success">Nova postagem</button></a>
+
+{{#each postagens}}
+        <div class="card mt-4" >
+            <div class="card-body">
+                <h4>titulo: {{titulo}}</h4>
+                <p>descrição: {{descricao}}</p>
+                <small>data:{{data}}</small>
+                <small>categoria {{categoria.nome}}</small><br>
+                <p>ID: {{_id}}</p>
+                <a href="/admin/postagens/edit/{{_id}}"><button class="btn btn-success mt-3">editar postagens</button></a>
+                 <a href="/admin/postagens/deletar/{{_id}}"><button class="btn btn-danger mt-3">deetar postagens</button></a>
+            </div>
+        </div>
+{{else}}
+        <p>nenhuma postagem encontrada</p>
+{{/each}}

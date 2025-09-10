@@ -1,0 +1,29 @@
+<div style="background-color: #e9ecef; padding: 2rem; border-radius: 0.3rem;">
+<h1 class="display-4">bem vindo ao blog do node</h1>
+<p class="ead"> Esse é um texto dentro da pagina do meu hellow word</p>
+<hr class="my-4">
+<p>esse é outro texto dentro da minha pagina hellow word</p>
+ <p class="lead">
+    <a class="btn btn-primary btn-lg" href="##">Aprendendo</a>
+ </p>   
+</div>
+
+<h2>postagens recendtes</h2>
+
+{{#each postagens}}
+<div class="card mt-4">
+    <div class="card-body">
+       
+        <h3>{{titulo}}</h3>
+        <p>{{descricao}}</p>
+        <a href="/postagem/{{slug}}"><button class="btn btn-success">Leia mais</button></a>
+        <hr>
+        <small>Categoria: {{categoria.nome}}</small>
+        <small>Data de publicaçao{{categoria.date}}</small>
+      
+    </div>
+</div>
+
+{{else}}
+<h1>nenhuma postagems</h1>
+{{/each}}

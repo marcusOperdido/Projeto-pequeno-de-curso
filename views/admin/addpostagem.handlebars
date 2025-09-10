@@ -1,0 +1,32 @@
+{{#each erros}}
+<div class="alert alert-danger">{{texto}}</div>
+
+{{else}}
+
+{{/each}}
+<div class="card">
+    <div class="card-body">
+        <h4>nova postagem</h4>
+        <form action="/admin/postagens/nova" method="POST">
+            <label for="titulo">titulo:</label>
+            <input type="text" name="titulo" class="form-control" required>
+            <label for="slug">slug:</label>
+            <input type="text" name="slug" class="form-control" required>
+            <label for="descricao">descricao:</label>
+            <input type="text" name="descricao" class="form-control" required>
+            <label for="conteudo">Conteúdo</label>
+            <textarea name="conteudo" class="form-control"></textarea>
+            <label for="categoria">categoria:</label>
+            <select name="categoria" class="form-select">
+                {{#each categorias}}
+                <option value="{{_id}}">{{nome}}</option>
+                {{else}}
+                <option value="0">nenhuma cateoria registrada</option>
+                {{/each}}
+            </select>
+            <button class="btn btn-success mt-4" type="submit">adicionar categoria</button>
+        </form>
+
+    </div>
+
+</div>
